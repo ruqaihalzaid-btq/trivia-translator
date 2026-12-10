@@ -30,6 +30,24 @@ function toRound(q: QuizQuestion): Round {
   return { q, options: shuffle(options) };
 }
 
+/**
+ * Moves each multiple-choice question's right answer to a random place that differs from
+ * the place it had on the question before, so it never sits in the same spot twice in a row.
+ */
+function placeAnswers(rounds: Round[]): Round[] {
+  let previous = -1;
+  return rounds.map((r) => {
+    if (r.q.type === "boolean") return r; // True / False keep their fixed order
+    const options = r.options.slice();
+    const slots = options.map((_, i) => i).filter((i) => i !== previous);
+    const target = slots[Math.floor(Math.random() * slots.length)];
+    const from = options.findIndex((o) => o.correct);
+    [options[from], options[target]] = [options[target], options[from]];
+    previous = target;
+    return { ...r, options };
+  });
+}
+
 function load<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
@@ -119,7 +137,7 @@ export default function Quiz({ aiAvailable }: { aiAvailable: boolean }) {
       setPhase("error");
       return;
     }
-    setRounds(data.questions.map(toRound));
+    setRounds(placeAnswers(data.questions.map(toRound)));
     setTranslated(data.translated !== false);
     setIndex(0);
     setPicked(null);
