@@ -23,7 +23,7 @@ npm run dev
 ## How it works
 
 - `lib/opentdb.ts` fetches questions. OpenTDB allows about one request every 5 seconds per
-  address, so requests are spaced 6.5 seconds apart and retried once if refused. A session
+  address, so requests are spaced 6.5 seconds apart and retried up to twice if refused. A session
   token stops questions repeating.
 - `lib/translate.ts` sends a round of questions to Claude (`claude-opus-5-5`) in one request
   and gets structured JSON back. If the model declines, the API retries on a fallback model.

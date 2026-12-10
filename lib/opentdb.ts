@@ -65,7 +65,7 @@ export async function fetchQuestions(opts: {
   if (token) params.set("token", token);
 
   let data: { response_code: number; results: RawQuestion[] } | null = null;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     const res = await opentdb(`/api.php?${params}`);
     if (res.status === 429) continue; // refused: the next call waits a full gap first
     if (!res.ok) throw new OpenTDBError(`تعذر الاتصال بقاعدة الأسئلة (HTTP ${res.status}).`, 502);

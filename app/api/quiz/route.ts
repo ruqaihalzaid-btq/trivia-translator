@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { CATEGORIES } from "@/lib/categories";
 import { fetchQuestions, OpenTDBError } from "@/lib/opentdb";
 import { translateToArabic, TranslationError } from "@/lib/translate";
-import type { QuizQuestion } from "@/lib/types";
+import type { QuizQuestion, Side } from "@/lib/types";
 
 export const maxDuration = 60;
 
@@ -20,34 +20,40 @@ export async function GET(request: NextRequest) {
     return Response.json({ error: "مستوى غير معروف." }, { status: 400 });
   }
 
+  let english;
   try {
-    const english = await fetchQuestions({ amount, category, difficulty });
-    const arabic = await translateToArabic(english);
-    const questions: QuizQuestion[] = english.map((q, i) => ({
-      category: q.category,
-      difficulty: q.difficulty,
-      type: q.type,
-      en: { question: q.question, correct: q.correct, incorrect: q.incorrect },
-      ar: arabic[i],
-    }));
-    return Response.json({ questions });
+    english = await fetchQuestions({ amount, category, difficulty });
   } catch (err) {
     if (err instanceof OpenTDBError) return Response.json({ error: err.message }, { status: err.status });
-    if (err instanceof TranslationError) return Response.json({ error: err.message }, { status: 502 });
-    if (err instanceof Anthropic.AuthenticationError) {
-      return Response.json({ error: "مفتاح Claude API مفقود أو غير صالح. أضف ANTHROPIC_API_KEY إلى إعدادات الخادم." }, { status: 500 });
+    console.error(err);
+    return Response.json({ error: "حدث خطأ أثناء جلب الأسئلة." }, { status: 502 });
+  }
+
+  const toQuiz = (arabic: Side[] | null): QuizQuestion[] =>
+    english.map((q, i) => {
+      const en = { question: q.question, correct: q.correct, incorrect: q.incorrect };
+      return { category: q.category, difficulty: q.difficulty, type: q.type, en, ar: arabic ? arabic[i] : en };
+    });
+
+  try {
+    const arabic = await translateToArabic(english);
+    return Response.json({ questions: toQuiz(arabic), translated: true });
+  } catch (err) {
+    // No Claude key set (or it was rejected): play the round in English instead of failing.
+    if (isMissingCredentials(err)) {
+      return Response.json({ questions: toQuiz(null), translated: false });
     }
+    if (err instanceof TranslationError) return Response.json({ error: err.message }, { status: 502 });
     if (err instanceof Anthropic.RateLimitError) {
       return Response.json({ error: "خدمة الترجمة مشغولة. حاول بعد لحظات." }, { status: 429 });
     }
-    if (err instanceof Anthropic.APIError) {
-      console.error(err);
-      return Response.json({ error: "حدث خطأ في خدمة الترجمة. حاول مجددًا." }, { status: 502 });
-    }
-    if (err instanceof Error && /credentials|apiKey|API key/i.test(err.message)) {
-      return Response.json({ error: "مفتاح Claude API مفقود. أضف ANTHROPIC_API_KEY إلى إعدادات الخادم." }, { status: 500 });
-    }
     console.error(err);
-    return Response.json({ error: "حدث خطأ أثناء تحضير المسابقة." }, { status: 500 });
+    return Response.json({ error: "حدث خطأ في خدمة الترجمة. حاول مجددًا." }, { status: 502 });
   }
+}
+
+function isMissingCredentials(err: unknown) {
+  if (err instanceof Anthropic.AuthenticationError) return true;
+  if (err instanceof Anthropic.APIError) return false;
+  return err instanceof Error && /credentials|apiKey|API key|auth/i.test(err.message);
 }

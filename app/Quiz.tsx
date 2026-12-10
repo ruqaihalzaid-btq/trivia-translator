@@ -63,6 +63,7 @@ export default function Quiz() {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [log, setLog] = useState<LogEntry[]>([]);
+  const [translated, setTranslated] = useState(true);
 
   useEffect(() => {
     const s = load("tt-settings", { category: 0, difficulty: "", showEnglish: true });
@@ -87,9 +88,10 @@ export default function Quiz() {
       if (category) params.set("category", String(category));
       if (difficulty) params.set("difficulty", difficulty);
       const res = await fetch(`/api/quiz?${params}`);
-      const data = (await res.json()) as { questions?: QuizQuestion[]; error?: string };
+      const data = (await res.json()) as { questions?: QuizQuestion[]; translated?: boolean; error?: string };
       if (!res.ok || !data.questions) throw new Error(data.error ?? "تعذر تحميل الأسئلة.");
       setRounds(data.questions.map(toRound));
+      setTranslated(data.translated !== false);
       setIndex(0);
       setPicked(null);
       setLog([]);
@@ -196,11 +198,11 @@ export default function Quiz() {
           {log.map((l, i) => (
             <li key={i} className={l.ok ? "y" : "n"}>
               <span className="mark">{l.ok ? "✓" : "✗"}</span>
-              {l.q.ar.question}
-              {showEnglish && <small className="en">{l.q.en.question}</small>}
+              <bdi>{l.q.ar.question}</bdi>
+              {showEnglish && translated && <small className="en">{l.q.en.question}</small>}
               <small>
-                الإجابة: {l.q.ar.correct}
-                {!l.ok && ` · إجابتك: ${l.picked.ar}`}
+                الإجابة: <bdi>{l.q.ar.correct}</bdi>
+                {!l.ok && <> · إجابتك: <bdi>{l.picked.ar}</bdi></>}
               </small>
             </li>
           ))}
@@ -225,8 +227,9 @@ export default function Quiz() {
       </div>
       <span className="tag">{arabicCategory(r.q.category)}</span>
       <span className="tag lvl">{arabicDifficulty(r.q.difficulty)}</span>
-      <p className="q">{r.q.ar.question}</p>
-      {showEnglish && <p className="en">{r.q.en.question}</p>}
+      {!translated && <p className="notice">الترجمة غير مفعّلة حاليًا، لذلك تظهر الأسئلة بلغتها الأصلية.</p>}
+      <p className="q" dir={translated ? undefined : "ltr"}>{r.q.ar.question}</p>
+      {showEnglish && translated && <p className="en">{r.q.en.question}</p>}
       <div className="opts">
         {r.options.map((o, k) => {
           let cls = "opt";
@@ -234,17 +237,17 @@ export default function Quiz() {
           else if (answered && k === picked) cls += " wrong";
           return (
             <button key={`${index}-${k}`} className={cls} disabled={answered} onClick={() => choose(k)}>
-              <span className="a">{o.ar}</span>
-              {showEnglish && <span className="e">{o.en}</span>}
+              <span className="a" dir={translated ? undefined : "ltr"}>{o.ar}</span>
+              {showEnglish && translated && <span className="e">{o.en}</span>}
             </button>
           );
         })}
       </div>
       <div className="row">
         <p className={`note ${answered ? (last?.ok ? "ok" : "no") : ""}`}>
-          {answered && (last?.ok ? "إجابة صحيحة!" : `إجابة خاطئة. الصحيح: ${r.q.ar.correct}`)}
+          {answered && (last?.ok ? "إجابة صحيحة!" : <>إجابة خاطئة. الصحيح: <bdi>{r.q.ar.correct}</bdi></>)}
         </p>
-        {englishToggle}
+        {translated && englishToggle}
         {answered && (
           <button className="go" onClick={next} autoFocus>
             {index + 1 < rounds.length ? "التالي" : "النتيجة"}
