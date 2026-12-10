@@ -1,0 +1,741 @@
+{
+  "note": "Sample questions written by AI mode (OpenRouter, model meta/muse-ember-1.1:free). Generated automatically and not fact-checked, so some answers may be wrong. Each question has its right answer in \"correct\" and three wrong ones in \"incorrect\", in English (en) and Arabic (ar).",
+  "generated": "2026-12-10",
+  "topics": [
+    {
+      "topic": "volcanoes",
+      "questions": [
+        {
+          "en": {
+            "question": "What is molten rock called once it reaches the Earth's surface?",
+            "correct": "Lava",
+            "incorrect": [
+              "Magma",
+              "Volcanic ash",
+              "Pumice rock"
+            ]
+          },
+          "ar": {
+            "question": "ما اسم الصخور المنصهرة بعد وصولها إلى سطح الأرض؟",
+            "correct": "الحمم البركانية",
+            "incorrect": [
+              "الصهارة",
+              "الرماد البركاني",
+              "حجر الخفاف"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which volcano destroyed the Roman city of Pompeii in 79 AD?",
+            "correct": "Mount Vesuvius",
+            "incorrect": [
+              "Mount Etna",
+              "Mount Fuji",
+              "Mount Kilimanjaro"
+            ]
+          },
+          "ar": {
+            "question": "أي بركان دمّر المدينة الرومانية بومبي عام 79 ميلادية؟",
+            "correct": "جبل فيزوف",
+            "incorrect": [
+              "جبل إتنا",
+              "جبل فوجي",
+              "جبل كليمنجارو"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Olympus Mons, the tallest volcano in the solar system, is located on which planet?",
+            "correct": "Mars",
+            "incorrect": [
+              "Venus",
+              "Jupiter",
+              "Mercury"
+            ]
+          },
+          "ar": {
+            "question": "أين يقع أوليمبوس مونس، أطول بركان في المجموعة الشمسية؟",
+            "correct": "المريخ",
+            "incorrect": [
+              "الزهرة",
+              "المشتري",
+              "عطارد"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "In which country was the Krakatoa volcano that erupted in 1883 located?",
+            "correct": "Indonesia",
+            "incorrect": [
+              "Japan",
+              "The Philippines",
+              "Papua New Guinea"
+            ]
+          },
+          "ar": {
+            "question": "في أي دولة كان يقع بركان كراكاتوا الذي ثار عام 1883؟",
+            "correct": "إندونيسيا",
+            "incorrect": [
+              "اليابان",
+              "الفلبين",
+              "بابوا غينيا الجديدة"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "The volcanic 'Ring of Fire' surrounds which ocean?",
+            "correct": "The Pacific Ocean",
+            "incorrect": [
+              "The Atlantic Ocean",
+              "The Indian Ocean",
+              "The Arctic Ocean"
+            ]
+          },
+          "ar": {
+            "question": "تحيط 'حلقة النار' البركانية بأي محيط؟",
+            "correct": "المحيط الهادئ",
+            "incorrect": [
+              "المحيط الأطلسي",
+              "المحيط الهندي",
+              "المحيط المتجمد الشمالي"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "Ancient Egypt",
+      "questions": [
+        {
+          "en": {
+            "question": "For which pharaoh was the Great Pyramid of Giza built?",
+            "correct": "Khufu",
+            "incorrect": [
+              "Tutankhamun",
+              "Ramesses II",
+              "Akhenaten"
+            ]
+          },
+          "ar": {
+            "question": "لأي فرعون بُني الهرم الأكبر في الجيزة؟",
+            "correct": "خوفو",
+            "incorrect": [
+              "توت عنخ آمون",
+              "رمسيس الثاني",
+              "إخناتون"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which river flows through Egypt and empties into the Mediterranean Sea?",
+            "correct": "The Nile",
+            "incorrect": [
+              "The Euphrates",
+              "The Tigris",
+              "The Danube"
+            ]
+          },
+          "ar": {
+            "question": "ما النهر الذي يمر عبر مصر ويصب في البحر الأبيض المتوسط؟",
+            "correct": "النيل",
+            "incorrect": [
+              "الفرات",
+              "دجلة",
+              "الدانوب"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Who deciphered Egyptian hieroglyphs using the Rosetta Stone?",
+            "correct": "Jean-François Champollion",
+            "incorrect": [
+              "Napoleon Bonaparte",
+              "Howard Carter",
+              "Ernest Shackleton"
+            ]
+          },
+          "ar": {
+            "question": "من فكّ رموز الهيروغليفية المصرية مستخدمًا حجر رشيد؟",
+            "correct": "جان فرانسوا شامبليون",
+            "incorrect": [
+              "نابليون بونابرت",
+              "هوارد كارتر",
+              "إرنست شاكلتون"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "In which year was Tutankhamun's tomb discovered in the Valley of the Kings?",
+            "correct": "1922",
+            "incorrect": [
+              "1799",
+              "1845",
+              "1954"
+            ]
+          },
+          "ar": {
+            "question": "في أي عام اكتُشفت مقبرة توت عنخ آمون في وادي الملوك؟",
+            "correct": "1922",
+            "incorrect": [
+              "1799",
+              "1845",
+              "1954"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "With what was the god Ra primarily associated in ancient Egyptian religion?",
+            "correct": "The sun",
+            "incorrect": [
+              "The moon",
+              "The sea",
+              "War"
+            ]
+          },
+          "ar": {
+            "question": "بماذا كان الإله رع مرتبطًا أساسًا في الديانة المصرية القديمة؟",
+            "correct": "الشمس",
+            "incorrect": [
+              "القمر",
+              "البحر",
+              "الحرب"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "cats",
+      "questions": [
+        {
+          "en": {
+            "question": "How many hours do domestic cats typically sleep per day?",
+            "correct": "12 to 16 hours",
+            "incorrect": [
+              "4 to 6 hours",
+              "20 to 22 hours",
+              "Only 8 hours"
+            ]
+          },
+          "ar": {
+            "question": "كم ساعة تنام القطط المنزلية عادة في اليوم؟",
+            "correct": "من 12 إلى 16 ساعة",
+            "incorrect": [
+              "من 4 إلى 6 ساعات",
+              "من 20 إلى 22 ساعة",
+              "8 ساعات فقط"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "How many toes does a typical adult cat have in total?",
+            "correct": "18",
+            "incorrect": [
+              "12",
+              "16",
+              "20"
+            ]
+          },
+          "ar": {
+            "question": "كم عدد أصابع قدمي قطة بالغة عادية في المجموع؟",
+            "correct": "18",
+            "incorrect": [
+              "12",
+              "16",
+              "20"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "What is the scientific name of the domestic cat?",
+            "correct": "Felis catus",
+            "incorrect": [
+              "Canis familiaris",
+              "Panthera tigris",
+              "Ursus arctos"
+            ]
+          },
+          "ar": {
+            "question": "ما هو الاسم العلمي للقطة المنزلية؟",
+            "correct": "Felis catus",
+            "incorrect": [
+              "Canis familiaris",
+              "Panthera tigris",
+              "Ursus arctos"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which flavor can cats not taste?",
+            "correct": "Sweetness",
+            "incorrect": [
+              "Saltiness",
+              "Sourness",
+              "Bitterness"
+            ]
+          },
+          "ar": {
+            "question": "أي نكهة لا تستطيع القطط تذوقها؟",
+            "correct": "الحلاوة",
+            "incorrect": [
+              "الملوحة",
+              "الحموضة",
+              "المرارة"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which breed is generally considered the largest breed of domestic cat?",
+            "correct": "Maine Coon",
+            "incorrect": [
+              "Siamese",
+              "Persian",
+              "British Shorthair"
+            ]
+          },
+          "ar": {
+            "question": "أي سلالة تعتبر عموما أكبر سلالة من القطط المنزلية؟",
+            "correct": "مين كون",
+            "incorrect": [
+              "سيامي",
+              "فارسي",
+              "بريطاني قصير الشعر"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "the solar system",
+      "questions": [
+        {
+          "en": {
+            "question": "Which planet is closest to the Sun?",
+            "correct": "Mercury",
+            "incorrect": [
+              "Venus",
+              "Earth",
+              "Mars"
+            ]
+          },
+          "ar": {
+            "question": "ما الكوكب الأقرب إلى الشمس؟",
+            "correct": "عطارد",
+            "incorrect": [
+              "الزهرة",
+              "الأرض",
+              "المريخ"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which is the largest planet in the solar system?",
+            "correct": "Jupiter",
+            "incorrect": [
+              "Saturn",
+              "Neptune",
+              "Uranus"
+            ]
+          },
+          "ar": {
+            "question": "ما أكبر كوكب في المجموعة الشمسية؟",
+            "correct": "المشتري",
+            "incorrect": [
+              "زحل",
+              "نبتون",
+              "أورانوس"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which planet is known as the Red Planet?",
+            "correct": "Mars",
+            "incorrect": [
+              "Venus",
+              "Mercury",
+              "Jupiter"
+            ]
+          },
+          "ar": {
+            "question": "ما الكوكب المعروف باسم الكوكب الأحمر؟",
+            "correct": "المريخ",
+            "incorrect": [
+              "الزهرة",
+              "عطارد",
+              "المشتري"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Between which two planets is the main asteroid belt located?",
+            "correct": "Mars and Jupiter",
+            "incorrect": [
+              "Earth and Venus",
+              "Saturn and Uranus",
+              "Mercury and Venus"
+            ]
+          },
+          "ar": {
+            "question": "بين أي كوكبين يقع حزام الكويكبات الرئيسي؟",
+            "correct": "المريخ والمشتري",
+            "incorrect": [
+              "الأرض والزهرة",
+              "زحل وأورانوس",
+              "عطارد والزهرة"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which planet is the farthest from the Sun among the eight recognized planets?",
+            "correct": "Neptune",
+            "incorrect": [
+              "Uranus",
+              "Saturn",
+              "Mars"
+            ]
+          },
+          "ar": {
+            "question": "ما أبعد كوكب عن الشمس من بين الكواكب الثمانية المعترف بها؟",
+            "correct": "نبتون",
+            "incorrect": [
+              "أورانوس",
+              "زحل",
+              "المريخ"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "Saudi Arabia",
+      "questions": [
+        {
+          "en": {
+            "question": "What is the capital of Saudi Arabia?",
+            "correct": "Riyadh",
+            "incorrect": [
+              "Jeddah",
+              "Doha",
+              "Dubai"
+            ]
+          },
+          "ar": {
+            "question": "ما هي عاصمة المملكة العربية السعودية؟",
+            "correct": "الرياض",
+            "incorrect": [
+              "جدة",
+              "الدوحة",
+              "دبي"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "In which year was the modern Kingdom of Saudi Arabia founded?",
+            "correct": "1932",
+            "incorrect": [
+              "1918",
+              "1951",
+              "1979"
+            ]
+          },
+          "ar": {
+            "question": "في أي عام تأسست المملكة العربية السعودية الحديثة؟",
+            "correct": "1932",
+            "incorrect": [
+              "1918",
+              "1951",
+              "1979"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "What is the currency of Saudi Arabia?",
+            "correct": "Saudi riyal",
+            "incorrect": [
+              "UAE dirham",
+              "Kuwaiti dinar",
+              "Qatari riyal"
+            ]
+          },
+          "ar": {
+            "question": "ما هي عملة المملكة العربية السعودية؟",
+            "correct": "ريال سعودي",
+            "incorrect": [
+              "درهم إماراتي",
+              "دينار كويتي",
+              "ريال قطري"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which is the largest sand desert largely located in Saudi Arabia?",
+            "correct": "Rub' al Khali (Empty Quarter)",
+            "incorrect": [
+              "Sahara",
+              "Gobi Desert",
+              "Mojave Desert"
+            ]
+          },
+          "ar": {
+            "question": "ما هي أكبر صحراء رملية تقع معظمها في المملكة العربية السعودية؟",
+            "correct": "الربع الخالي",
+            "incorrect": [
+              "الصحراء الكبرى",
+              "صحراء غوبي",
+              "صحراء موهافي"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "In which city is Masjid al-Haram, Islam's holiest mosque, located?",
+            "correct": "Mecca",
+            "incorrect": [
+              "Medina",
+              "Riyadh",
+              "Jeddah"
+            ]
+          },
+          "ar": {
+            "question": "في أي مدينة يقع المسجد الحرام، أقدس مسجد في الإسلام؟",
+            "correct": "مكة المكرمة",
+            "incorrect": [
+              "المدينة المنورة",
+              "الرياض",
+              "جدة"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "Al Hilal football club",
+      "questions": [
+        {
+          "en": {
+            "question": "In which city is Al Hilal football club based?",
+            "correct": "Riyadh",
+            "incorrect": [
+              "Jeddah",
+              "Mecca",
+              "Dammam"
+            ]
+          },
+          "ar": {
+            "question": "في أي مدينة يقع مقر نادي الهلال لكرة القدم؟",
+            "correct": "الرياض",
+            "incorrect": [
+              "جدة",
+              "مكة المكرمة",
+              "الدمام"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "In which year was Al Hilal football club founded?",
+            "correct": "1957",
+            "incorrect": [
+              "1947",
+              "1967",
+              "1977"
+            ]
+          },
+          "ar": {
+            "question": "في أي عام تأسس نادي الهلال لكرة القدم؟",
+            "correct": "1957",
+            "incorrect": [
+              "1947",
+              "1967",
+              "1977"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "What is Al Hilal's famous nickname?",
+            "correct": "Al-Zaeem (The Leader)",
+            "incorrect": [
+              "The Green Falcons",
+              "The Desert Wolves",
+              "The Red Devils"
+            ]
+          },
+          "ar": {
+            "question": "ما هو لقب نادي الهلال المشهور؟",
+            "correct": "الزعيم",
+            "incorrect": [
+              "الصقور الخضر",
+              "ذئاب الصحراء",
+              "الشياطين الحمر"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "How many AFC Champions League titles has Al Hilal won, an Asian record?",
+            "correct": "4",
+            "incorrect": [
+              "2",
+              "3",
+              "5"
+            ]
+          },
+          "ar": {
+            "question": "كم عدد ألقاب دوري أبطال آسيا التي فاز بها نادي الهلال، وهو رقم قياسي آسيوي؟",
+            "correct": "4",
+            "incorrect": [
+              "2",
+              "3",
+              "5"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Who is Al Hilal's main rival in the Riyadh derby?",
+            "correct": "Al-Nassr",
+            "incorrect": [
+              "Al-Ittihad",
+              "Al-Ahli",
+              "Al-Ettifaq"
+            ]
+          },
+          "ar": {
+            "question": "من هو المنافس الرئيسي لنادي الهلال في ديربي الرياض؟",
+            "correct": "النصر",
+            "incorrect": [
+              "الاتحاد",
+              "الأهلي",
+              "الاتفاق"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "الأندلس",
+      "questions": [
+        {
+          "en": {
+            "question": "What was the capital of the Umayyad Caliphate of Córdoba in al-Andalus?",
+            "correct": "Córdoba",
+            "incorrect": [
+              "Granada",
+              "Seville",
+              "Toledo"
+            ]
+          },
+          "ar": {
+            "question": "ما كانت عاصمة خلافة الأمويين في قرطبة في الأندلس؟",
+            "correct": "قرطبة",
+            "incorrect": [
+              "غرناطة",
+              "إشبيلية",
+              "طليطلة"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which Muslim kingdom was the last to fall to the Christian kingdoms in 1492, ending the Reconquista?",
+            "correct": "Emirate of Granada",
+            "incorrect": [
+              "Taifa of Toledo",
+              "Emirate of Seville",
+              "Kingdom of Valencia"
+            ]
+          },
+          "ar": {
+            "question": "أي مملكة مسلمة سقطت أخيرًا بيد الممالك المسيحية في عام 1492، منهيةً الاسترداد؟",
+            "correct": "إمارة غرناطة",
+            "incorrect": [
+              "طائفة طليطلة",
+              "إمارة إشبيلية",
+              "مملكة بلنسية"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which palace and fortress complex in Granada was built by the Nasrid dynasty?",
+            "correct": "The Alhambra",
+            "incorrect": [
+              "The Mezquita-Catedral of Córdoba",
+              "The Alcázar of Seville",
+              "The Aljafería Palace of Zaragoza"
+            ]
+          },
+          "ar": {
+            "question": "أي مجمع قصر وحصن في غرناطة بنته الأسرة النصرية؟",
+            "correct": "الحمراء",
+            "incorrect": [
+              "المسجد الكاتدرائية في قرطبة",
+              "قصر إشبيلية",
+              "قصر الجعفرية في سرقسطة"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Which battle in 722 is traditionally considered the beginning of the Reconquista?",
+            "correct": "Battle of Covadonga",
+            "incorrect": [
+              "Battle of Guadalete",
+              "Battle of Las Navas de Tolosa",
+              "Battle of Lepanto"
+            ]
+          },
+          "ar": {
+            "question": "أي معركة في عام 722 تُعدّ تقليديًا بداية الاسترداد؟",
+            "correct": "معركة كوفادونغا",
+            "incorrect": [
+              "معركة وادي لكة",
+              "معركة لاس نافاس دي تولوسا",
+              "معركة ليبانتو"
+            ]
+          }
+        },
+        {
+          "en": {
+            "question": "Who founded the Umayyad Emirate of Córdoba in 756 after fleeing the Abbasid revolution in Syria?",
+            "correct": "Abd al-Rahman I",
+            "incorrect": [
+              "Abd al-Rahman III",
+              "Musa ibn Nusayr",
+              "Tariq ibn Ziyad"
+            ]
+          },
+          "ar": {
+            "question": "من أسس إمارة الأمويين في قرطبة عام 756 بعد فراره من الثورة العباسية في الشام؟",
+            "correct": "عبد الرحمن الأول",
+            "incorrect": [
+              "عبد الرحمن الثالث",
+              "موسى بن نصير",
+              "طارق بن زياد"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
