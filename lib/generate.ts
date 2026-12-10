@@ -55,7 +55,9 @@ export async function generateFromTopic(topic: string): Promise<{ questions: Qui
           { role: "system", content: SYSTEM },
           { role: "user", content: `Topic: ${topic}` },
         ],
-        max_tokens: 4000,
+        // Room for the model's hidden thinking as well as the answer; low effort keeps it short.
+        max_tokens: 12000,
+        reasoning: { effort: "low" },
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(90_000),
@@ -74,7 +76,10 @@ export async function generateFromTopic(topic: string): Promise<{ questions: Qui
     // The time limit can also run out while the reply is still arriving.
     throw new GenerationError("استغرق الذكاء الاصطناعي وقتًا طويلًا. حاول مرة أخرى.", 504);
   }
-  let body: { choices?: { message?: { content?: string | null } }[]; error?: { code?: number; message?: string } } = {};
+  let body: {
+    choices?: { message?: { content?: string | null }; finish_reason?: string | null }[];
+    error?: { code?: number; message?: string };
+  } = {};
   try {
     body = JSON.parse(raw);
   } catch {
@@ -91,7 +96,8 @@ export async function generateFromTopic(topic: string): Promise<{ questions: Qui
   const content = body.choices?.[0]?.message?.content ?? "";
   const questions = readQuestions(content, topic);
   if (!questions) {
-    console.error("Unreadable AI reply:", content.slice(0, 500));
+    const finish = body.choices?.[0]?.finish_reason;
+    console.error(`Unreadable AI reply (${content.length} chars, finish: ${finish}):`, content.slice(0, 200), "…", content.slice(-300));
     throw new GenerationError("وصل رد الذكاء الاصطناعي بصيغة غير مفهومة. حاول مرة أخرى.", 422);
   }
   return { questions, translated: questions.every((q) => q.ar !== q.en) };
@@ -169,5 +175,15 @@ function parseLoose(text: string): unknown {
 
   // Repair common slips: curly quotes and trailing commas.
   t = t.replace(/[“”]/g, '"').replace(/,\s*([\]}])/g, "$1");
-  return tryParse(t) ?? null;
+  out = tryParse(t);
+  if (out !== undefined) return out;
+
+  // A reply cut off part-way: keep the complete questions before the cut.
+  if (t.startsWith("[")) {
+    for (let i = t.lastIndexOf("}"), tries = 0; i > 0 && tries < 200; i = t.lastIndexOf("}", i - 1), tries++) {
+      out = tryParse(t.slice(0, i + 1) + "]");
+      if (Array.isArray(out)) return out;
+    }
+  }
+  return null;
 }
