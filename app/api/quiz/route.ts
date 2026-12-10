@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { NextRequest } from "next/server";
 import { CATEGORIES } from "@/lib/categories";
-import { generateQuestions, GenerationError } from "@/lib/generate";
+import { generateFromTopic, GenerationError, MAX_TOPIC } from "@/lib/generate";
 import { fetchQuestions, OpenTDBError } from "@/lib/opentdb";
 import { translateToArabic, TranslationError } from "@/lib/translate";
 import type { QuizQuestion, Side } from "@/lib/types";
@@ -21,15 +21,19 @@ export async function GET(request: NextRequest) {
     return Response.json({ error: "مستوى غير معروف." }, { status: 400 });
   }
 
-  // AI rounds come from OpenRouter already written in English and Arabic.
+  // AI mode: 5 questions about the player's own topic, written by OpenRouter in English and Arabic.
   if (sp.get("source") === "ai") {
+    const topic = (sp.get("topic") ?? "").trim();
+    if (!topic) return Response.json({ error: "اكتب موضوعًا أولًا." }, { status: 400 });
+    if (topic.length > MAX_TOPIC) {
+      return Response.json({ error: `الموضوع طويل جدًا، اكتبه في ${MAX_TOPIC} حرفًا أو أقل.` }, { status: 400 });
+    }
     try {
-      const questions = await generateQuestions({ amount, category, difficulty });
-      return Response.json({ questions, translated: true });
+      return Response.json(await generateFromTopic(topic));
     } catch (err) {
       if (err instanceof GenerationError) return Response.json({ error: err.message }, { status: err.status });
       console.error(err);
-      return Response.json({ error: "حدث خطأ أثناء توليد الأسئلة." }, { status: 500 });
+      return Response.json({ error: "حدث خطأ أثناء كتابة الأسئلة. حاول مرة أخرى." }, { status: 500 });
     }
   }
 
