@@ -1,11 +1,12 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { NextRequest } from "next/server";
 import { CATEGORIES } from "@/lib/categories";
+import { generateQuestions, GenerationError } from "@/lib/generate";
 import { fetchQuestions, OpenTDBError } from "@/lib/opentdb";
 import { translateToArabic, TranslationError } from "@/lib/translate";
 import type { QuizQuestion, Side } from "@/lib/types";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 export async function GET(request: NextRequest) {
   const sp = request.nextUrl.searchParams;
@@ -18,6 +19,18 @@ export async function GET(request: NextRequest) {
   }
   if (difficulty && !["easy", "medium", "hard"].includes(difficulty)) {
     return Response.json({ error: "مستوى غير معروف." }, { status: 400 });
+  }
+
+  // AI rounds come from OpenRouter already written in English and Arabic.
+  if (sp.get("source") === "ai") {
+    try {
+      const questions = await generateQuestions({ amount, category, difficulty });
+      return Response.json({ questions, translated: true });
+    } catch (err) {
+      if (err instanceof GenerationError) return Response.json({ error: err.message }, { status: err.status });
+      console.error(err);
+      return Response.json({ error: "حدث خطأ أثناء توليد الأسئلة." }, { status: 500 });
+    }
   }
 
   let english;

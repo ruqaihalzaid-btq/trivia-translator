@@ -1,16 +1,23 @@
 # Trivia Translator (مترجم المسابقات)
 
-A Next.js quiz that pulls questions from the [Open Trivia Database](https://opentdb.com)
-and translates them into Arabic with Claude. The page is right-to-left, and it can show the
-English original under each question and answer.
+A Next.js quiz in Arabic with two sources of questions:
+
+- **Open Trivia Database:** real questions from [OpenTDB](https://opentdb.com), translated into
+  Arabic with Claude. Without a Claude key they play in English.
+- **AI questions:** new questions written in Arabic and English by a model on
+  [OpenRouter](https://openrouter.ai). This option is greyed out until an OpenRouter key is set.
+
+The page is right-to-left, and it can show the English original under each question and answer.
 
 ## Setup
 
-The translation needs Claude API access. Either sign in once with the Anthropic CLI
-(`ant auth login`), or create `.env.local` with:
+Both keys are optional. Put them in `.env.local` locally, or in the Vercel project's
+environment variables (then redeploy):
 
 ```
-ANTHROPIC_API_KEY=your-key
+ANTHROPIC_API_KEY=your-claude-key        # translates OpenTDB questions into Arabic
+OPENROUTER_API_KEY=your-openrouter-key   # turns on AI questions
+OPENROUTER_MODEL=anthropic/claude-opus-5.5   # optional: any OpenRouter model id
 ```
 
 Then:
@@ -27,7 +34,9 @@ npm run dev
   token stops questions repeating.
 - `lib/translate.ts` sends a round of questions to Claude (`claude-opus-5-5`) in one request
   and gets structured JSON back. If the model declines, the API retries on a fallback model.
-- `app/api/quiz/route.ts` joins the two and returns English and Arabic side by side.
+- `lib/generate.ts` asks OpenRouter for a round of questions in both languages, as structured
+  JSON, and checks the result.
+- `app/api/quiz/route.ts` returns English and Arabic side by side from either source.
 - `app/Quiz.tsx` is the game.
 
 Questions are from OpenTDB under CC BY-SA 4.0.

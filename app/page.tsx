@@ -1,3 +1,4 @@
+import { aiAvailable } from "@/lib/generate";
 import Quiz from "./Quiz";
 
 export default function Home() {
@@ -11,10 +12,10 @@ export default function Home() {
         </div>
       </header>
       <main className="wrap">
-        <Quiz />
+        <Quiz aiAvailable={aiAvailable()} />
       </main>
       <footer className="wrap foot">
-        الأسئلة من <a href="https://opentdb.com" dir="ltr">Open Trivia Database</a> بترخيص <span dir="ltr">CC BY-SA 4.0</span>، والترجمة آلية بواسطة Claude.
+        أسئلة القاعدة من <a href="https://opentdb.com" dir="ltr">Open Trivia Database</a> بترخيص <span dir="ltr">CC BY-SA 4.0</span>، وترجمتها آلية بواسطة Claude. أسئلة الذكاء الاصطناعي مولّدة آليًا عبر OpenRouter وقد تحتوي على أخطاء.
       </footer>
     </>
   );

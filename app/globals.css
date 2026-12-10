@@ -27,6 +27,8 @@ h2{font:700 clamp(24px,3.6vw,32px)/1.3 var(--font-display),sans-serif;margin:0 0
 .label{display:block;font-weight:700;font-size:15px;margin:16px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:500}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.hint{margin:8px 0 0;font-size:15px;color:var(--soft)}
 .chip[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:var(--lapis-ink)}
 .go{min-height:52px;padding:10px 28px;border:0;border-radius:14px;background:var(--lapis);color:var(--lapis-ink);font:700 19px var(--font-display),sans-serif}
 .go:disabled{opacity:.6;cursor:wait}

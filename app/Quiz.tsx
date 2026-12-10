@@ -52,10 +52,11 @@ function verdict(right: number, total: number) {
   return "حظًا أوفر في المرة القادمة.";
 }
 
-export default function Quiz() {
+export default function Quiz({ aiAvailable }: { aiAvailable: boolean }) {
   const [category, setCategory] = useState(0); // 0 means any category
   const [difficulty, setDifficulty] = useState("");
   const [showEnglish, setShowEnglish] = useState(true);
+  const [source, setSource] = useState<"opentdb" | "ai">("opentdb");
   const [phase, setPhase] = useState<"home" | "play" | "done">("home");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -66,17 +67,19 @@ export default function Quiz() {
   const [translated, setTranslated] = useState(true);
 
   useEffect(() => {
-    const s = load("tt-settings", { category: 0, difficulty: "", showEnglish: true });
+    const s = load("tt-settings", { category: 0, difficulty: "", showEnglish: true, source: "opentdb" });
     setCategory(s.category);
     setDifficulty(s.difficulty);
     setShowEnglish(s.showEnglish);
+    setSource(s.source === "ai" && aiAvailable ? "ai" : "opentdb");
   }, []);
 
-  function update(next: Partial<{ category: number; difficulty: string; showEnglish: boolean }>) {
-    const s = { category, difficulty, showEnglish, ...next };
+  function update(next: Partial<{ category: number; difficulty: string; showEnglish: boolean; source: "opentdb" | "ai" }>) {
+    const s = { category, difficulty, showEnglish, source, ...next };
     setCategory(s.category);
     setDifficulty(s.difficulty);
     setShowEnglish(s.showEnglish);
+    setSource(s.source);
     save("tt-settings", s);
   }
 
@@ -87,6 +90,7 @@ export default function Quiz() {
       const params = new URLSearchParams({ amount: "10" });
       if (category) params.set("category", String(category));
       if (difficulty) params.set("difficulty", difficulty);
+      if (source === "ai") params.set("source", "ai");
       const res = await fetch(`/api/quiz?${params}`);
       const data = (await res.json()) as { questions?: QuizQuestion[]; translated?: boolean; error?: string };
       if (!res.ok || !data.questions) throw new Error(data.error ?? "تعذر تحميل الأسئلة.");
@@ -144,6 +148,24 @@ export default function Quiz() {
           عشرة أسئلة حقيقية من قاعدة بيانات المسابقات المفتوحة، تُترجم إلى العربية لحظة طلبها. يمكنك رؤية النص
           الإنجليزي الأصلي تحت كل سؤال.
         </p>
+        <span className="label" id="src">مصدر الأسئلة</span>
+        <div className="chips" role="group" aria-labelledby="src">
+          <button className="chip" aria-pressed={source === "opentdb"} onClick={() => update({ source: "opentdb" })}>
+            قاعدة الأسئلة المفتوحة
+          </button>
+          <button
+            className="chip"
+            aria-pressed={source === "ai"}
+            disabled={!aiAvailable}
+            onClick={() => update({ source: "ai" })}
+          >
+            أسئلة بالذكاء الاصطناعي
+          </button>
+        </div>
+        {!aiAvailable && <p className="hint">أسئلة الذكاء الاصطناعي غير مفعّلة بعد على هذا الموقع.</p>}
+        {aiAvailable && source === "ai" && (
+          <p className="hint">أسئلة جديدة يكتبها نموذج ذكاء اصطناعي بالعربية والإنجليزية، وقد تحتوي أحيانًا على أخطاء.</p>
+        )}
         <span className="label" id="cat">الموضوع</span>
         <div className="chips" role="group" aria-labelledby="cat">
           <button className="chip" aria-pressed={category === 0} onClick={() => update({ category: 0 })}>
@@ -171,7 +193,7 @@ export default function Quiz() {
         </div>
         {loading && (
           <div className="loading">
-            <span className="spin" aria-hidden="true" /> نجلب الأسئلة ونترجمها، قد يستغرق ذلك بضع ثوانٍ.
+            <span className="spin" aria-hidden="true" /> {source === "ai" ? "نكتب أسئلة جديدة، قد يستغرق ذلك نصف دقيقة تقريبًا." : "نجلب الأسئلة ونترجمها، قد يستغرق ذلك بضع ثوانٍ."}
           </div>
         )}
         {error && <p className="err" dir="auto">{error}</p>}
