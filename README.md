@@ -10,6 +10,12 @@ A Next.js quiz in Arabic with two sources of questions:
 
 The page is right-to-left, and it can show the English original under each question and answer.
 
+It is in 3D: a [three.js](https://threejs.org) field of glazed 8-point star tiles floats behind the
+page (`app/Scene3D.tsx`). The tiles swirl while questions load, flash green and jump on a right
+answer, shudder red on a wrong one, and burst in saffron at the final score. The question card
+turns in space between questions. Motion calms down when the system asks for reduced motion, and
+the quiz works the same without WebGL.
+
 ## Setup
 
 Both keys are optional. Put them in `.env.local` locally, or in the Vercel project's

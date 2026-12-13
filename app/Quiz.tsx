@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { arabicCategory, arabicDifficulty, CATEGORIES, DIFFICULTIES } from "@/lib/categories";
 import type { QuizQuestion } from "@/lib/types";
+import type { Mood, Pulse } from "./Scene3D";
 
 type Option = { ar: string; en: string; correct: boolean };
 type Round = { q: QuizQuestion; options: Option[] };
@@ -70,7 +71,15 @@ function verdict(right: number, total: number) {
   return "حظًا أوفر في المرة القادمة.";
 }
 
-export default function Quiz({ aiAvailable }: { aiAvailable: boolean }) {
+export default function Quiz({
+  aiAvailable,
+  onMood,
+  onPulse,
+}: {
+  aiAvailable: boolean;
+  onMood?: (m: Mood) => void;
+  onPulse?: (kind: NonNullable<Pulse["kind"]>) => void;
+}) {
   const [category, setCategory] = useState(0); // 0 means any category
   const [difficulty, setDifficulty] = useState("");
   const [showEnglish, setShowEnglish] = useState(true);
@@ -92,6 +101,8 @@ export default function Quiz({ aiAvailable }: { aiAvailable: boolean }) {
     setShowEnglish(s.showEnglish);
     setSource(s.source === "ai" && aiAvailable ? "ai" : "opentdb");
   }, []);
+
+  useEffect(() => onMood?.(phase), [phase]);
 
   function update(next: Partial<{ category: number; difficulty: string; showEnglish: boolean; source: "opentdb" | "ai" }>) {
     const s = { category, difficulty, showEnglish, source, ...next };
@@ -151,12 +162,14 @@ export default function Quiz({ aiAvailable }: { aiAvailable: boolean }) {
     const option = r.options[k];
     setPicked(k);
     setLog([...log, { q: r.q, picked: option, ok: option.correct }]);
+    onPulse?.(option.correct ? "right" : "wrong");
   }
 
   function next() {
     if (index + 1 < rounds.length) {
       setIndex(index + 1);
       setPicked(null);
+      onPulse?.("next");
     } else {
       setPhase("done");
     }
@@ -296,7 +309,7 @@ export default function Quiz({ aiAvailable }: { aiAvailable: boolean }) {
   if (phase === "done") {
     const right = log.filter((l) => l.ok).length;
     return (
-      <section className="card" aria-live="polite">
+      <section className="card rise" aria-live="polite">
         <h2>{verdict(right, log.length)}</h2>
         <div className="big">
           {right} / {log.length}
@@ -330,7 +343,7 @@ export default function Quiz({ aiAvailable }: { aiAvailable: boolean }) {
   const answered = picked !== null;
 
   return (
-    <section className="card" aria-live="polite">
+    <section className="card flip" key={index} aria-live="polite">
       <div className="hud">
         <span>السؤال <b>{index + 1}</b> من {rounds.length}</span>
         <div className="prog" aria-hidden="true">
